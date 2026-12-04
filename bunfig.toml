@@ -2,6 +2,7 @@ telemetry = false
 
 [install]
 saveTextLockfile = true
+minimumReleaseAge = 259200
 
 # Keeps `bun test` out of sibling worktrees under .worktrees/.
 [test]
