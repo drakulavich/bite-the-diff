@@ -18,6 +18,7 @@ jobs:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high
       - run: bun run check
 
   dist:
