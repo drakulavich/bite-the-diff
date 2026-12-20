@@ -8,7 +8,7 @@
   "scripts": {
     "build": "bun build src/main.ts --target=node --format=esm --outfile=dist/index.mjs",
     "typecheck": "bun check --no-script && bun check --no-script -p tsconfig.test.json",
-    "lint": "bun fmt --check && bun lint --no-script && knip --include files,exports,types",
+    "lint": "bun fmt --check && bun lint --no-script && knip --include files,exports,types,dependencies",
     "fmt": "bun fmt",
     "test": "bun test --randomize --parallel",
     "check": "bun run typecheck && bun run lint && bun run test"
