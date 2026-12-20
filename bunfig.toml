@@ -10,3 +10,83 @@ root = "src"
 
 [fmt]
 printWidth = 160
+
+[fmt.sortImports]
+newlinesBetween = false
+partitionByNewline = true
+
+[lint]
+ignorePatterns = ["dist/"]
+tsconfig = "./tsconfig.test.json"
+typeAware = true
+maxWarnings = 0
+
+[lint.rules]
+"@typescript-eslint/adjacent-overload-signatures" = "error"
+"@typescript-eslint/consistent-type-exports" = "error"
+"@typescript-eslint/consistent-type-imports" = "error"
+"@typescript-eslint/dot-notation" = "error"
+"@typescript-eslint/no-invalid-void-type" = "error"
+"@typescript-eslint/no-unused-private-class-members" = "error"
+"@typescript-eslint/no-unused-vars" = ["error", { args = "all" }]
+"@typescript-eslint/no-useless-constructor" = "error"
+"@typescript-eslint/no-useless-empty-export" = "error"
+"@typescript-eslint/prefer-function-type" = "error"
+"@typescript-eslint/prefer-literal-enum-member" = "error"
+"@typescript-eslint/prefer-optional-chain" = "error"
+"array-callback-return" = ["error", { checkForEach = true }]
+"constructor-super" = "error"
+"default-case-last" = "error"
+"eqeqeq" = ["error", "always", { null = "ignore" }]
+"import/namespace" = "error"
+"import/no-cycle" = "error"
+"no-cond-assign" = ["error", "always"]
+"no-constructor-return" = "error"
+"no-empty" = ["error", { allowEmptyCatch = true }]
+"no-eval" = "error"
+"no-extra-label" = "error"
+"no-label-var" = "error"
+"no-labels" = ["error", { allowLoop = true }]
+"no-lone-blocks" = "error"
+"no-proto" = "error"
+"no-return-assign" = ["error", "always"]
+"no-self-compare" = "error"
+"no-sequences" = ["error", { allowInParentheses = false }]
+"no-template-curly-in-string" = "error"
+"no-undef-init" = "error"
+"no-unneeded-ternary" = "error"
+"no-unreachable" = "error"
+"no-useless-computed-key" = "error"
+"no-useless-rename" = "error"
+"oxc/approx-constant" = "error"
+"oxc/bad-min-max-func" = "error"
+"oxc/misrefactored-assign-op" = "error"
+"oxc/no-accumulating-spread" = "error"
+"oxc/no-const-enum" = "error"
+"prefer-arrow-callback" = "error"
+"prefer-exponentiation-operator" = "error"
+"prefer-numeric-literals" = "error"
+"prefer-regex-literals" = "error"
+"prefer-template" = "error"
+"radix" = "error"
+"strict" = "error"
+"unicorn/no-instanceof-array" = "error"
+"unicorn/no-thenable" = "error"
+"unicorn/no-useless-switch-case" = "error"
+"unicorn/prefer-array-flat-map" = "error"
+"unicorn/prefer-array-index-of" = "error"
+"unicorn/prefer-date-now" = "error"
+"unicorn/prefer-math-min-max" = "error"
+"unicorn/prefer-node-protocol" = "error"
+"unicorn/prefer-number-properties" = "error"
+
+[[lint.overrides]]
+files = ["src/*.test.ts", "src/fake-github.ts"]
+
+[lint.overrides.rules]
+"@typescript-eslint/no-explicit-any" = "off"
+"@typescript-eslint/no-unsafe-argument" = "off"
+"@typescript-eslint/no-unsafe-assignment" = "off"
+"@typescript-eslint/no-unsafe-call" = "off"
+"@typescript-eslint/no-unsafe-member-access" = "off"
+"@typescript-eslint/no-unsafe-return" = "off"

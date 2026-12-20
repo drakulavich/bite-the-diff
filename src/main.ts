@@ -5,15 +5,15 @@ import {
   commentBody,
   countFiles,
   countLines,
-  type Decision,
   decide,
+  type Decision,
   MARKER,
   MAX_LISTED_FILES,
-  type PrFile,
   parseBypassBy,
   parseFileThreshold,
   parseThresholds,
   plural,
+  type PrFile,
   withFileThreshold,
 } from "./core.ts";
 
@@ -35,7 +35,7 @@ class ApiError extends Error {
     route: string,
     detail: unknown = status,
   ) {
-    super(`GitHub API ${route}: ${detail}`);
+    super(`GitHub API ${route}: ${detail as string}`);
     this.transient = status === null || status === 429 || status >= 500;
   }
 }
@@ -176,7 +176,7 @@ async function readPull(number: number) {
 }
 
 async function run() {
-  const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, "utf8"));
+  const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, "utf8")) as { pull_request?: { number: number } };
   if (!event.pull_request) throw new Error("bite-the-diff runs on pull_request events");
 
   const thresholds = parseThresholds(input("thresholds"));
