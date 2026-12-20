@@ -1031,7 +1031,7 @@ describe("file-threshold", () => {
     ];
 
     for (const row of rows) {
-      test(`${row.lines} lines, labels [${row.labels}]`, async () => {
+      test(`${row.lines} lines, labels [${row.labels.join(",")}]`, async () => {
         github.files = spread(63, row.lines);
         const result = await github.runAction({ labels: row.labels });
         expect(result.exitCode).toBe(row.exitCode);

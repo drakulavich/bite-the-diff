@@ -52,7 +52,7 @@ export class FakeGitHub {
   private server = Bun.serve({ port: 0, fetch: (req) => this.handle(req) });
 
   stop() {
-    this.server.stop(true);
+    void this.server.stop(true);
   }
 
   private async handle(req: Request): Promise<Response> {
